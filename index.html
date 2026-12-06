@@ -42,8 +42,8 @@ a{color:var(--blue);text-decoration:none}button{font:inherit}
 @media(min-width:760px){.modal{align-items:center}.sheet{border-radius:16px}}
 .sheet h2{margin:0;color:var(--navy)}.sheet .x{float:right;background:#f0f2f8;border:0;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:14px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
-.desc{white-space:pre-line;line-height:1.6;margin:0 0 16px}.warn{background:#fff7e6;border:1px solid #ffe2a8;border-radius:10px;padding:10px;font-size:12.5px;margin-top:14px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.desc{white-space:pre-line;line-height:1.6;margin:0 0 16px}.ct{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}.ct div{flex:1;min-width:150px;word-break:break-all}.ct small{display:block;color:var(--mut)}.btn.sm{padding:8px 14px;font-size:13px}.note{font-size:12.5px;color:var(--mut)}.warn{background:#fff7e6;border:1px solid #ffe2a8;border-radius:10px;padding:10px;font-size:12.5px;margin-top:14px}
+.x{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--mut)}
 .test{background:#fff3cd;color:#7a5b00;text-align:center;padding:6px;font-size:12.5px}
 footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;color:var(--mut);font-size:12.5px}
@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;color:var
 <select id="sort" style="border:1px solid var(--line);border-radius:8px;padding:6px"><option value="new">Newest first</option><option value="pay">Pay stated first</option></select></div>
 <div id="list"></div></section></div></div>
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
-<footer><div class="wrap">JobIsThere lists verified jobs. We never charge job seekers and we collect no personal data. Never pay anyone for a job. We link to the employer's own contact exactly as published.</div></footer>
+<footer><div class="wrap">JobIsThere lists verified jobs. We never charge job seekers and we collect no personal data. Never pay anyone for a job. Contacts are shown exactly as published. <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div></footer>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let J=[],S={whatsapp:''},F={fresher:false,type:new Set()};
@@ -87,18 +87,19 @@ function draw(){const q=$('#q').value.toLowerCase().trim(),c=$('#c').value,k=$('
  $('#cnt').textContent=l.length;
  $('#list').innerHTML=l.length?l.map((j,i)=>`${i&&i%5==0?'<div class="ad" data-slot="inline"></div>':''}<div class="card" onclick="open_('${esc(j.id)}')"><div class="av">${esc(j.employer[0]||'J').toUpperCase()}</div><div class="cb"><h3>${esc(j.role)}</h3><div class="emp">${esc(j.employer)}</div>
  <div class="meta"><span>${esc(j.city)}</span><span>${j.pay?esc(j.pay):'Pay not stated'}</span><span>${esc(j.type)}</span><span>${esc(j.category)}</span></div>
- <div class="foot"><span>${ago(j.posted)}${j.fresher?'<span class="chip">Freshers</span>':''}</span><span style="color:var(--blue);font-weight:700">View and apply</span></div></div></div>`).join(''):'<div class="empty">No jobs to show right now. New verified jobs are added regularly.</div>'}
+ <div class="foot"><span>${ago(j.posted)}${j.fresher?'<span class="chip">Freshers</span>':''}</span><span style="color:var(--blue);font-weight:700">View details</span></div></div></div>`).join(''):'<div class="empty">No jobs to show right now. New verified jobs are added regularly.</div>'}
 function open_(id){const j=J.find(x=>x.id==id);if(!j)return;history.replaceState(null,'','#job-'+id);
- const a=[];if(j.link)a.push(`<a class="btn" href="${esc(j.link)}" target="_blank" rel="noopener nofollow">Apply on official site</a>`);
- [].concat(j.phone||[]).forEach(p=>a.push(`<a class="btn o" href="tel:${esc(p)}">Call ${esc(p)}</a>`));
- if(j.email)a.push(`<a class="btn o" href="mailto:${esc(j.email)}?subject=${encodeURIComponent('Application: '+j.role)}">Email ${esc(j.email)}</a>`);
- const wn=(S.whatsapp||'').replace(/\D/g,'');if(wn)a.push(`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wn}?text=${encodeURIComponent('Hi JobIsThere, I want to apply: '+j.role+' at '+j.employer)}">Apply on WhatsApp</a>`);
- 
+ const rows=[];
+ [].concat(j.phone||[]).forEach(p=>rows.push(`<div class="ct"><div><small>Phone</small><b>${esc(p)}</b></div><a class="btn o sm" href="tel:${esc(p)}">Call</a><button class="btn o sm" onclick="cp('${esc(p)}',this)">Copy</button></div>`));
+ if(j.email)rows.push(`<div class="ct"><div><small>Email</small><b>${esc(j.email)}</b></div><a class="btn o sm" href="mailto:${esc(j.email)}?subject=${encodeURIComponent('Application: '+j.role)}">Email</a><button class="btn o sm" onclick="cp('${esc(j.email)}',this)">Copy</button></div>`);
+ const wn=(S.whatsapp||'').replace(/\D/g,'');if(wn)rows.push(`<div class="ct"><div><small>WhatsApp</small><b>+${esc(wn)}</b></div><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/${wn}?text=${encodeURIComponent('Hi, I want to apply: '+j.role+' at '+j.employer)}">Open</a></div>`);
+ const a=rows;
  $('#sheet').innerHTML=`<button class="x" onclick="close_()" aria-label="Close">&times;</button><h2>${esc(j.role)}</h2><div class="emp">${esc(j.employer)}</div>
  <dl class="kv"><dt>Location</dt><dd>${esc(j.city)}</dd><dt>Pay</dt><dd>${j.pay?esc(j.pay):'Not stated'}</dd><dt>Job type</dt><dd>${esc(j.type)}</dd><dt>Category</dt><dd>${esc(j.category)}</dd><dt>Freshers</dt><dd>${j.fresher?'Welcome':'Experience preferred'}</dd>${j.deadline?`<dt>Date / last date</dt><dd>${esc(j.deadline)}</dd>`:''}<dt>Posted</dt><dd>${ago(j.posted)}</dd></dl>
- ${j.description?`<p class="desc">${esc(j.description)}</p>`:''}<div class="acts">${a.join('')}</div>
+ ${j.description?`<p class="desc">${esc(j.description)}</p>`:''}${a.length?`<h4 style="margin:6px 0">How to apply</h4>${a.join('')}`:''}${j.link?`<p class="note"><a href="${esc(j.link)}" target="_blank" rel="noopener nofollow">Official site</a></p>`:''}
  ${j.notice?`<div class="warn"><b>Note.</b> ${esc(j.notice)}</div>`:''}<div class="warn"><b>Stay safe.</b> Never pay money for a job. Genuine employers do not ask for fees.</div>`;
  $('#m').classList.add('on')}
+function cp(t,b){const d=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(d,()=>{});else{const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();d()}}
 function close_(){$('#m').classList.remove('on');history.replaceState(null,'','#')}
 $('#m').onclick=e=>{if(e.target.id=='m')close_()};document.onkeydown=e=>{if(e.key=='Escape')close_()};
 init();
