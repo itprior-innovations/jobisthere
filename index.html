@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobIsThere - Verified jobs in Andhra Pradesh and Telangana</title>
+<meta name="description" content="Verified jobs in AP and Telangana. Free. No sign-up.">
+<style>
+:root{--blue:#275df5;--navy:#0d1f4f;--orange:#f57c00;--bg:#f5f6fa;--ink:#1b2236;--mut:#6b7488;--line:#e3e7f0}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue);text-decoration:none}button{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 14px}
+.nav{display:flex;align-items:center;height:56px;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--navy)}.brand svg{width:30px;height:30px}.brand b{color:var(--blue)}
+.sp{flex:1}.nl{color:var(--mut);font-weight:600;font-size:13px}
+.hero{background:linear-gradient(180deg,#eaf0ff,var(--bg));padding:22px 0 14px}
+.hero h1{margin:0 0 12px;font-size:24px;color:var(--navy);text-align:center}
+.sbar{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(39,93,245,.10);overflow:hidden}
+.sbar .f{flex:1;border-bottom:1px solid var(--line)}
+.sbar input,.sbar select{width:100%;border:0;outline:0;padding:15px 16px;font-size:15px;background:transparent}
+.sbar button{background:var(--blue);color:#fff;border:0;padding:15px 28px;font-weight:700;font-size:15px;cursor:pointer}
+@media(min-width:760px){.sbar{flex-direction:row;align-items:stretch;border-radius:40px}.sbar .f{border-bottom:0;border-right:1px solid var(--line)}.sbar button{border-radius:0 40px 40px 0}.sbar input,.sbar select{padding:17px 22px}}
+.layout{display:grid;gap:14px;padding:14px 0 30px}
+@media(min-width:900px){.layout{grid-template-columns:230px 1fr}}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;height:max-content}
+.side h4{margin:0 0 8px;font-size:14px}.side .g{margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}.side .g:last-child{border:0;margin:0}
+.side label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}.side .n{margin-left:auto;color:var(--mut);font-size:12px}
+.fbtn{display:none}
+@media(max-width:899px){.side{display:none}.side.open{display:block}.fbtn{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-weight:600;margin-bottom:8px}}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mut)}.head b{color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;gap:14px;cursor:pointer;transition:.15s}
+.card:hover{box-shadow:0 6px 18px rgba(13,31,79,.10);border-color:#c9d4f5}
+.av{flex:none;width:48px;height:48px;border-radius:10px;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:18px}
+.cb{flex:1;min-width:0}.card h3{margin:0;font-size:16.5px;color:var(--navy)}.emp{color:var(--mut);margin:1px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:#46506a;font-size:13px}.meta span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b8c3df;margin-right:6px;vertical-align:middle}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.chip{background:#e8f6ee;color:#17702f;border-radius:99px;padding:2px 10px;font-weight:600;font-size:12px;margin-left:6px}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:24px;padding:11px 22px;font-weight:700;cursor:pointer;text-align:center}
+.btn.wa{background:#1fa855}.btn.o{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.ad{display:none;border:1px dashed var(--line);border-radius:10px;min-height:90px;margin:0 0 10px;text-align:center;color:#aab}
+.ad.on{display:block}
+.modal{position:fixed;inset:0;background:rgba(13,31,79,.5);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+@media(min-width:760px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet h2{margin:0;color:var(--navy)}.sheet .x{float:right;background:#f0f2f8;border:0;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:14px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.warn{background:#fff7e6;border:1px solid #ffe2a8;border-radius:10px;padding:10px;font-size:12.5px;margin-top:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--mut)}
+.test{background:#fff3cd;color:#7a5b00;text-align:center;padding:6px;font-size:12.5px}
+footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<div id="tb" class="test" hidden>PREVIEW: test rows only. Not real jobs.</div>
+<div class="top"><div class="wrap nav">
+<a class="brand" href="./"><svg viewBox="0 0 40 40"><path d="M20 2C12 2 6 8 6 16c0 10 14 22 14 22s14-12 14-22C34 8 28 2 20 2z" fill="#f57c00"/><circle cx="20" cy="16" r="10" fill="#fff"/><path d="M14.5 16.5l4 4 7-8" stroke="#275df5" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Job<b>IsThere</b></a>
+<span class="sp"></span><span class="nl">Verified jobs. Free. No sign-up.</span></div></div>
+<div class="hero"><div class="wrap"><h1>Find your next job in AP and Telangana</h1>
+<form class="sbar" id="sf"><div class="f"><input id="q" placeholder="Job title, skill or employer" autocomplete="off"></div>
+<div class="f"><select id="c"><option value="">All locations</option></select></div>
+<div class="f"><select id="k"><option value="">All categories</option></select></div><button type="submit">Search</button></form></div></div>
+<div class="wrap"><div class="ad" id="ad-top"></div>
+<button class="fbtn" id="fb">Filters</button>
+<div class="layout"><aside class="side" id="side"></aside><section><div class="head"><span><b id="cnt">0</b> jobs</span>
+<select id="sort" style="border:1px solid var(--line);border-radius:8px;padding:6px"><option value="new">Newest first</option><option value="pay">Pay stated first</option></select></div>
+<div id="list"></div></section></div></div>
+<div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
+<footer><div class="wrap">JobIsThere lists verified jobs. We never charge job seekers and we collect no personal data. Never pay anyone for a job. We link to the employer's own contact exactly as published.</div></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let J=[],S={whatsapp:''},F={fresher:false,type:new Set()};
+const days=d=>Math.max(0,Math.floor((Date.now()-new Date(d))/864e5)),ago=d=>{const n=days(d);return n==0?'Today':n==1?'1 day ago':n+' days ago'};
+async function init(){
+ try{S=await (await fetch('settings.json',{cache:'no-store'})).json()}catch(e){}
+ const r=await (await fetch('jobs.json',{cache:'no-store'})).json();J=r.jobs||[];
+ $('#tb').hidden=!J.some(j=>j.test);
+ const opt=(el,arr)=>arr.forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
+ opt($('#c'),[...new Set(J.map(j=>j.city))].sort());opt($('#k'),[...new Set(J.map(j=>j.category))].sort());
+ ['q','c','k','sort'].forEach(i=>$('#'+i).addEventListener('input',draw));$('#sf').onsubmit=e=>{e.preventDefault();draw();$('#list').scrollIntoView({behavior:'smooth'})};
+ $('#fb').onclick=()=>$('#side').classList.toggle('open');
+ side();draw();const h=location.hash.match(/^#job-(.+)/);if(h)open_(h[1])}
+function side(){const t=[...new Set(J.map(j=>j.type))];
+ $('#side').innerHTML=`<div class="g"><h4>Experience</h4><label><input type="checkbox" id="fr">Freshers welcome</label></div>
+ <div class="g"><h4>Job type</h4>${t.map(x=>`<label><input type="checkbox" data-t="${esc(x)}">${esc(x)}<span class="n">${J.filter(j=>j.type==x).length}</span></label>`).join('')}</div>`;
+ $('#fr').onchange=e=>{F.fresher=e.target.checked;draw()};
+ document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{e.checked?F.type.add(e.dataset.t):F.type.delete(e.dataset.t);draw()})}
+function draw(){const q=$('#q').value.toLowerCase().trim(),c=$('#c').value,k=$('#k').value;
+ let l=J.filter(j=>(!q||(j.role+' '+j.employer+' '+j.category).toLowerCase().includes(q))&&(!c||j.city==c)&&(!k||j.category==k)&&(!F.fresher||j.fresher)&&(!F.type.size||F.type.has(j.type)));
+ l.sort($('#sort').value=='pay'?((a,b)=>(!!b.pay-!!a.pay)||new Date(b.posted)-new Date(a.posted)):((a,b)=>new Date(b.posted)-new Date(a.posted)));
+ $('#cnt').textContent=l.length;
+ $('#list').innerHTML=l.length?l.map((j,i)=>`${i&&i%5==0?'<div class="ad" data-slot="inline"></div>':''}<div class="card" onclick="open_('${esc(j.id)}')"><div class="av">${esc(j.employer[0]||'J').toUpperCase()}</div><div class="cb"><h3>${esc(j.role)}</h3><div class="emp">${esc(j.employer)}</div>
+ <div class="meta"><span>${esc(j.city)}</span><span>${j.pay?esc(j.pay):'Pay not stated'}</span><span>${esc(j.type)}</span><span>${esc(j.category)}</span></div>
+ <div class="foot"><span>${ago(j.posted)}${j.fresher?'<span class="chip">Freshers</span>':''}</span><span style="color:var(--blue);font-weight:700">View and apply</span></div></div></div>`).join(''):'<div class="empty">No jobs match your search. Try fewer filters.</div>'}
+function open_(id){const j=J.find(x=>x.id==id);if(!j)return;history.replaceState(null,'','#job-'+id);
+ const a=[];if(j.link)a.push(`<a class="btn" href="${esc(j.link)}" target="_blank" rel="noopener nofollow">Apply on official site</a>`);
+ if(j.phone)a.push(`<a class="btn o" href="tel:${esc(j.phone)}">Call ${esc(j.phone)}</a>`);
+ if(j.email)a.push(`<a class="btn o" href="mailto:${esc(j.email)}?subject=${encodeURIComponent('Application: '+j.role)}">Email ${esc(j.email)}</a>`);
+ const wn=(S.whatsapp||'').replace(/\D/g,'');if(wn)a.push(`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wn}?text=${encodeURIComponent('Hi JobIsThere, I want to apply: '+j.role+' at '+j.employer)}">Apply on WhatsApp</a>`);
+ if(j.notice)a.push(`<div class="warn" style="margin:0">${esc(j.notice)}</div>`);
+ $('#sheet').innerHTML=`<button class="x" onclick="close_()" aria-label="Close">&times;</button><h2>${esc(j.role)}</h2><div class="emp">${esc(j.employer)}</div>
+ <dl class="kv"><dt>Location</dt><dd>${esc(j.city)}</dd><dt>Pay</dt><dd>${j.pay?esc(j.pay):'Not stated'}</dd><dt>Job type</dt><dd>${esc(j.type)}</dd><dt>Category</dt><dd>${esc(j.category)}</dd><dt>Freshers</dt><dd>${j.fresher?'Welcome':'Experience preferred'}</dd><dt>Posted</dt><dd>${ago(j.posted)}</dd></dl>
+ ${j.description?`<p>${esc(j.description)}</p>`:''}<div class="acts">${a.join('')}</div>
+ <div class="warn"><b>Stay safe.</b> Never pay money for a job. Genuine employers do not ask for fees.</div>`;
+ $('#m').classList.add('on')}
+function close_(){$('#m').classList.remove('on');history.replaceState(null,'','#')}
+$('#m').onclick=e=>{if(e.target.id=='m')close_()};document.onkeydown=e=>{if(e.key=='Escape')close_()};
+init();
+</script></body></html>

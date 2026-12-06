@@ -1,0 +1,5 @@
+{"updated":"2026-12-06","jobs":[
+{"id":"t1","test":true,"role":"Customer Support Executive","employer":"Sample Employer A","city":"Visakhapatnam","category":"Office","pay":"Rs 15,000 to 18,000 per month","type":"Full time","fresher":true,"posted":"2026-12-05","description":"Test row. Not a real job.","phone":"0000000000"},
+{"id":"t2","test":true,"role":"Sales Executive","employer":"Sample Employer B","city":"Hyderabad","category":"Sales","pay":"","type":"Full time","fresher":false,"posted":"2026-12-04","description":"Test row. Not a real job.","email":"test@example.com"},
+{"id":"t3","test":true,"role":"Delivery Partner","employer":"Sample Employer C","city":"Vijayawada","category":"Driver","pay":"Rs 20,000 per month","type":"Part time","fresher":true,"posted":"2026-12-03","description":"Test row. Not a real job.","link":"https://example.com"}
+]}
