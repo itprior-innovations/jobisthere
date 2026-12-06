@@ -13,7 +13,9 @@
    "posted": "2026-12-06",
    "description": "Walk-in interview on Wed 9 Dec 2026. Register 9:00 AM to 10:00 AM on the day; no registration after 10:00 AM.\nPosts: Project Technical Support-III (codes 1, 2, 8), Senior Project Associate (code 3), Project Associate-I (codes 4, 5, 6, 9, 10), Research Associate-I (code 7).\nBring the filled application form (download from the CSIR-IICT website) and original certificates.\nOnly candidates with the essential qualification and a declared result (provisional certificate is enough) can appear. Posts are temporary and project-based.\nNotice: PS/10/2026. The notice gives no phone or email.",
    "link": "https://iict.res.in/career",
-   "expires": "2026-12-09"
+   "expires": "2026-12-09",
+   "state": "Telangana",
+   "link2": "https://iict.res.in/career/Walk-in-Interview_Notification_No._PS-10-2026_1796103219.pdf"
   },
   {
    "id": "apsrtc-apprentice",
@@ -28,7 +30,8 @@
    "description": "Seats by trade: Diesel Mechanic 163, Electrician 60, Fitter 14, Motor Mechanic 5, Welder 4, Machinist 3, Draughtsman (Civil) 2, Painter 1.\nEligible: ITI passed from ITIs in NTR, Krishna, Guntur, Bapatla, Palnadu, Eluru or West Godavari districts.\nApply online 5 Dec to 19 Dec 2026 on apprenticeshipindia.gov.in. Register as a candidate first, then apply for the APSRTC establishment of your district.\nNotice issued by the Zonal Staff Training College, Vijayawada. No phone or email is given.",
    "link": "https://www.apprenticeshipindia.gov.in",
    "deadline": "19 Dec 2026",
-   "expires": "2026-12-19"
+   "expires": "2026-12-19",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "brandix-vizag",
@@ -41,7 +44,8 @@
    "fresher": false,
    "posted": "2026-12-05",
    "description": "Featured roles as written on Brandix listings:\n1) Executive - Technical: Diploma in Engineering or Clothing Technology or relevant stream. 1 to 3+ years in a supervisory role in the Technical function.\n2) Executive - Planning: Bachelors/Diploma in Clothing Technology, Textile Engineering or Statistics. 1 to 2 years in Planning in a factory.\n3) Executive - Industrial Engineering: Bachelors/Diploma in Industrial Engineering or Textile and Clothing Technology with GSD License. 1 to 3+ years.\n4) Executive - Cutting: Diploma in Clothing Technology, Certificate in Pattern making or Marker making. 1+ years in a supervisory role in cutting.\n5) Assistant Manager - Production: Diploma in Engineering or Clothing Technology or relevant stream. 1 to 4 years in an IE or Production role.\n20 openings are listed on the site. No last date, phone or email is published.",
-   "link": "https://careers.brandix.com"
+   "link": "https://careers.brandix.com",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "slprb-ap-police",
@@ -60,7 +64,9 @@
    ],
    "email": "mail-slprb@ap.gov.in",
    "deadline": "16 Dec 2026, 5:00 PM",
-   "expires": "2026-12-16"
+   "expires": "2026-12-16",
+   "state": "Andhra Pradesh",
+   "link": "https://slprb.ap.gov.in/"
   },
   {
    "id": "avasa-kitchen",
@@ -75,7 +81,8 @@
    "description": "Roles on the hiring notice:\n1) CDP / DCDP, Continental Kitchen\n2) Commis / DCDP, Indian Kitchen\n3) Commis / DCDP, South Indian Kitchen\n4) CDP / DCDP, Halwai Kitchen\nApply: email your updated profile or WhatsApp it to 9059402435. The email is on the hotel's own domain and the hotel's HR has shared the same email and WhatsApp number in recent hiring posts.\nNo last date, qualification or salary is shown.",
    "phone": "9059402435",
    "email": "hrmgr@hotelavasa.com",
-   "notice": "Please confirm details with the hotel before applying."
+   "notice": "Please confirm details with the hotel before applying.",
+   "state": "Telangana"
   },
   {
    "id": "pfizer-vizag",
@@ -89,7 +96,8 @@
    "posted": "2026-12-05",
    "description": "As listed on Pfizer's official careers site:\n1) Assistant Associate, Warehouse: high school diploma or GED with 2 to 4 years of experience\n2) Associate, Validation and Qualification: bachelor's degree (or associate's with 4 years, or high school with 6 years)\n3) Associate Manager, Quality Investigation: B.Pharm, M.Pharm, M.Sc. Microbiology, Biotechnology, Pharmaceutical Sciences or related, 6+ years in sterile pharma manufacturing, microbiology, QA or investigations\n4) Associate Manager, Microbiology: M.Sc. Microbiology or related masters, 8+ years\n5) Group Manager, Investigations and CI: bachelor's with 4+ years (or master's with 2+ years)\nHow to apply: open Pfizer's careers site and search the job title. No phone or email is published. Roles were open on 4 Dec 2026.",
    "link": "https://www.pfizer.com/about/careers",
-   "notice": "Check the site for the current status before applying."
+   "notice": "Check the site for the current status before applying.",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "drdo-nstl-apprentice",
@@ -107,7 +115,8 @@
    "email": "admin2.dept.nstl@gov.in",
    "deadline": "13 to 18 Dec 2026 (sources differ)",
    "notice": "Last date as reported: 13 to 18 Dec 2026, sources differ. Contact as reported by job sites. Confirm on the official DRDO notice and the NATS/NAPS portal before applying.",
-   "expires": "2026-12-18"
+   "expires": "2026-12-18",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "lemontree-ap",
@@ -122,7 +131,8 @@
    "description": "Lemon Tree Hotel Rajahmundry (pre-opening team): Assistant Manager roles in Engineering, F&B Service, HR, Materials & Stores, Sales, Front Office and Finance.\nLemon Tree Premier Tirupati: Banquet Coordinator, Guest Service Executive, Guest Service Associate - Housekeeping.\nKeys Lite Sreekanya, Visakhapatnam: Guest Service Associate - F&B Service, South Indian Commis I & II.\nKeys Lite Krishna, Vijayawada: Assistant Manager - Housekeeping, Guest Service Associate / Executive in Front Office and South Indian, Guest Service Associates in Housekeeping, F&B Service and Engineering.\nHotel industry background required. Benefits as stated in the poster: food and accommodation, PF and ESIC with medical insurance.\nContact: Manikanta K, Regional HR Manager - Andhra Pradesh.",
    "phone": "8106684422",
    "email": "rhrvz.keys@lemontreehotels.com",
-   "notice": "Contact as shown on a circulated hiring poster. Confirm with hotel HR before applying."
+   "notice": "Contact as shown on a circulated hiring poster. Confirm with hotel HR before applying.",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "dolphin-vizag",
@@ -137,7 +147,8 @@
    "description": "4 roles:\n- Assistant Manager - Banquets\n- Executive - Purchase\n- Waiters (2 posts)\n- Receptionists (2 posts)\nHotel industry experience preferred.\nApply: email your CV or call the hotel's published number.",
    "phone": "+919347693130",
    "email": "training.vizag@dolphinhotels.com",
-   "notice": "Roles as circulated in a hiring poster. Confirm details before applying."
+   "notice": "Roles as circulated in a hiring poster. Confirm details before applying.",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "hbchrc-transfusion",
@@ -154,7 +165,8 @@
    "email": "hrd@hbchrcv.tmc.gov.in",
    "deadline": "Walk-in 8 Dec 2026, 9:30 to 10:30 AM",
    "notice": "Contact is the hospital's general HRD contact. Please confirm details before attending.",
-   "expires": "2026-12-08"
+   "expires": "2026-12-08",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "esic-kakinada",
@@ -170,7 +182,8 @@
    "phone": "0884-2944199",
    "email": "ms-kakinada.ap@esic.gov.in",
    "deadline": "Walk-in 8 Dec 2026, 10:00 AM",
-   "expires": "2026-12-08"
+   "expires": "2026-12-08",
+   "state": "Andhra Pradesh"
   },
   {
    "id": "hbchrc-genetic",
@@ -187,7 +200,8 @@
    "email": "hrd@hbchrcv.tmc.gov.in",
    "deadline": "Walk-in 7 Dec 2026, 9:30 to 10:30 AM",
    "notice": "Official HRD contact from the hospital website. Please confirm before travelling.",
-   "expires": "2026-12-07"
+   "expires": "2026-12-07",
+   "state": "Andhra Pradesh"
   }
  ]
 }

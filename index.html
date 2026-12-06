@@ -31,8 +31,8 @@ a{color:var(--blue);text-decoration:none}button{font:inherit}
 .av{flex:none;width:48px;height:48px;border-radius:10px;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:18px}
 .cb{flex:1;min-width:0}.card h3{margin:0;font-size:16.5px;color:var(--navy)}.emp{color:var(--mut);margin:1px 0 8px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:#46506a;font-size:13px}.meta span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b8c3df;margin-right:6px;vertical-align:middle}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mut)}
-.chip{background:#e8f6ee;color:#17702f;border-radius:99px;padding:2px 10px;font-weight:600;font-size:12px;margin-left:6px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.vb{white-space:nowrap;flex:none;background:var(--blue);color:#fff;border:0;border-radius:20px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer}.chip{background:#e8f6ee;color:#17702f;border-radius:99px;padding:2px 10px;font-weight:600;font-size:12px;margin-left:6px}
 .btn{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:24px;padding:11px 22px;font-weight:700;cursor:pointer;text-align:center}
 .btn.wa{background:#1fa855}.btn.o{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .ad{display:none;border:1px dashed var(--line);border-radius:10px;min-height:90px;margin:0 0 10px;text-align:center;color:#aab}
@@ -58,9 +58,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;color:var
 <div class="f"><select id="k"><option value="">All categories</option></select></div><button type="submit">Search</button></form></div></div>
 <div class="wrap"><div class="ad" id="ad-top" data-slot="top"></div>
 <button class="fbtn" id="fb">Filters</button>
-<div class="layout"><aside class="side" id="side"></aside><section><div class="head"><span><b id="cnt">0</b> jobs</span>
-<select id="sort" style="border:1px solid var(--line);border-radius:8px;padding:6px"><option value="new">Newest first</option><option value="pay">Pay stated first</option></select></div>
-<div id="list"></div></section></div></div>
+<div class="layout"><aside class="side" id="side"></aside><section><div class="head"><span><b id="cnt">-</b> jobs</span>
+<select id="sort" style="border:1px solid var(--line);border-radius:8px;padding:6px"><option value="new">Newest first</option><option value="pay">Pay amount first</option></select></div>
+<div id="list"><div class="empty">Loading jobs...</div></div></section></div></div>
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
 <footer><div class="wrap">JobIsThere lists verified jobs. We never charge job seekers and we collect no personal data. Never pay anyone for a job. Contacts are shown exactly as published. <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div></footer>
 <script>
@@ -72,7 +72,7 @@ async function init(){
  const r=await (await fetch('jobs.json',{cache:'no-store'})).json();const td=new Date().toISOString().slice(0,10);J=(r.jobs||[]).filter(j=>j.expires?j.expires>=td:days(j.posted)<=30);
  $('#tb').hidden=!J.some(j=>j.test);
  const opt=(el,arr)=>arr.forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
- opt($('#c'),[...new Set(J.map(j=>j.city))].sort());opt($('#k'),[...new Set(J.map(j=>j.category))].sort());
+ ['Andhra Pradesh','Telangana'].forEach(st=>{const cs=[...new Set(J.filter(j=>j.state==st).map(j=>j.city))].sort();if(!cs.length)return;$('#c').insertAdjacentHTML('beforeend',`<option value="state:${st}">All ${st}</option>`+cs.map(c=>`<option value="${esc(c)}">&nbsp;&nbsp;${esc(c)}</option>`).join(''))});opt($('#k'),[...new Set(J.map(j=>j.category))].sort());
  ['q','c','k','sort'].forEach(i=>$('#'+i).addEventListener('input',draw));$('#sf').onsubmit=e=>{e.preventDefault();draw();$('#list').scrollIntoView({behavior:'smooth'})};
  $('#fb').onclick=()=>$('#side').classList.toggle('open');
  side();draw();const h=location.hash.match(/^#job-(.+)/);if(h)open_(h[1])}
@@ -82,12 +82,12 @@ function side(){const t=[...new Set(J.map(j=>j.type))];
  $('#fr').onchange=e=>{F.fresher=e.target.checked;draw()};
  document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{e.checked?F.type.add(e.dataset.t):F.type.delete(e.dataset.t);draw()})}
 function draw(){const q=$('#q').value.toLowerCase().trim(),c=$('#c').value,k=$('#k').value;
- let l=J.filter(j=>(!q||(j.role+' '+j.employer+' '+j.category).toLowerCase().includes(q))&&(!c||j.city==c)&&(!k||j.category==k)&&(!F.fresher||j.fresher)&&(!F.type.size||F.type.has(j.type)));
- l.sort($('#sort').value=='pay'?((a,b)=>(!!b.pay-!!a.pay)||new Date(b.posted)-new Date(a.posted)):((a,b)=>new Date(b.posted)-new Date(a.posted)));
+ let l=J.filter(j=>(!q||(j.role+' '+j.employer+' '+j.category).toLowerCase().includes(q))&&(!c||(c.startsWith('state:')?j.state==c.slice(6):j.city==c))&&(!k||j.category==k)&&(!F.fresher||j.fresher)&&(!F.type.size||F.type.has(j.type)));
+ l.sort($('#sort').value=='pay'?((a,b)=>(/\d/.test(b.pay||'')-/\d/.test(a.pay||''))||new Date(b.posted)-new Date(a.posted)):((a,b)=>new Date(b.posted)-new Date(a.posted)));
  $('#cnt').textContent=l.length;
  $('#list').innerHTML=l.length?l.map((j,i)=>`${i&&i%5==0?'<div class="ad" data-slot="inline"></div>':''}<div class="card" onclick="open_('${esc(j.id)}')"><div class="av">${esc(j.employer[0]||'J').toUpperCase()}</div><div class="cb"><h3>${esc(j.role)}</h3><div class="emp">${esc(j.employer)}</div>
  <div class="meta"><span>${esc(j.city)}</span><span>${j.pay?esc(j.pay):'Pay not stated'}</span><span>${esc(j.type)}</span><span>${esc(j.category)}</span></div>
- <div class="foot"><span>${ago(j.posted)}${j.fresher?'<span class="chip">Freshers</span>':''}</span><span style="color:var(--blue);font-weight:700">View details</span></div></div></div>`).join(''):'<div class="empty">No jobs to show right now. New verified jobs are added regularly.</div>'}
+ <div class="foot"><span>${ago(j.posted)}${j.fresher?'<span class="chip">Freshers</span>':''}</span><button class="vb" type="button">View details</button></div></div></div>`).join(''):'<div class="empty">No jobs to show right now. New verified jobs are added regularly.</div>'}
 function open_(id){const j=J.find(x=>x.id==id);if(!j)return;history.replaceState(null,'','#job-'+id);
  const rows=[];
  [].concat(j.phone||[]).forEach(p=>rows.push(`<div class="ct"><div><small>Phone</small><b>${esc(p)}</b></div><a class="btn o sm" href="tel:${esc(p)}">Call</a><button class="btn o sm" onclick="cp('${esc(p)}',this)">Copy</button></div>`));
@@ -96,11 +96,11 @@ function open_(id){const j=J.find(x=>x.id==id);if(!j)return;history.replaceState
  const a=rows;
  $('#sheet').innerHTML=`<button class="x" onclick="close_()" aria-label="Close">&times;</button><h2>${esc(j.role)}</h2><div class="emp">${esc(j.employer)}</div>
  <dl class="kv"><dt>Location</dt><dd>${esc(j.city)}</dd><dt>Pay</dt><dd>${j.pay?esc(j.pay):'Not stated'}</dd><dt>Job type</dt><dd>${esc(j.type)}</dd><dt>Category</dt><dd>${esc(j.category)}</dd><dt>Freshers</dt><dd>${j.fresher?'Welcome':'Experience preferred'}</dd>${j.deadline?`<dt>Date / last date</dt><dd>${esc(j.deadline)}</dd>`:''}<dt>Posted</dt><dd>${ago(j.posted)}</dd></dl>
- ${j.description?`<p class="desc">${esc(j.description)}</p>`:''}${a.length?`<h4 style="margin:6px 0">How to apply</h4>${a.join('')}`:''}${j.link?`<p class="note"><a href="${esc(j.link)}" target="_blank" rel="noopener nofollow">Official site</a></p>`:''}
+ ${j.description?`<p class="desc">${esc(j.description)}</p>`:''}${a.length?`<h4 style="margin:6px 0">How to apply</h4>${a.join('')}`:''}${j.link?`<p class="note"><a href="${esc(j.link)}" target="_blank" rel="noopener nofollow">Official site</a>${j.link2?` · <a href="${esc(j.link2)}" target="_blank" rel="noopener nofollow">Official notice (PDF)</a>`:''}</p>`:''}
  ${j.notice?`<div class="warn"><b>Note.</b> ${esc(j.notice)}</div>`:''}<div class="warn"><b>Stay safe.</b> Never pay money for a job. Genuine employers do not ask for fees.</div>`;
  $('#m').classList.add('on')}
 function cp(t,b){const d=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(d,()=>{});else{const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();d()}}
 function close_(){$('#m').classList.remove('on');history.replaceState(null,'','#')}
 $('#m').onclick=e=>{if(e.target.id=='m')close_()};document.onkeydown=e=>{if(e.key=='Escape')close_()};
-init();
+init().catch(()=>{$('#list').innerHTML='<div class="empty">Could not load jobs. Please refresh.</div>'});
 </script></body></html>
