@@ -12,7 +12,8 @@
    "fresher": false,
    "posted": "2026-12-06",
    "description": "Walk-in interview on Wed 9 Dec 2026. Register 9:00 AM to 10:00 AM on the day; no registration after 10:00 AM.\nPosts: Project Technical Support-III (codes 1, 2, 8), Senior Project Associate (code 3), Project Associate-I (codes 4, 5, 6, 9, 10), Research Associate-I (code 7).\nBring the filled application form (download from the CSIR-IICT website) and original certificates.\nOnly candidates with the essential qualification and a declared result (provisional certificate is enough) can appear. Posts are temporary and project-based.\nNotice: PS/10/2026. The notice gives no phone or email.",
-   "link": "https://iict.res.in/career"
+   "link": "https://iict.res.in/career",
+   "expires": "2026-12-09"
   },
   {
    "id": "apsrtc-apprentice",
@@ -26,7 +27,8 @@
    "posted": "2026-12-05",
    "description": "Seats by trade: Diesel Mechanic 163, Electrician 60, Fitter 14, Motor Mechanic 5, Welder 4, Machinist 3, Draughtsman (Civil) 2, Painter 1.\nEligible: ITI passed from ITIs in NTR, Krishna, Guntur, Bapatla, Palnadu, Eluru or West Godavari districts.\nApply online 5 Dec to 19 Dec 2026 on apprenticeshipindia.gov.in. Register as a candidate first, then apply for the APSRTC establishment of your district.\nNotice issued by the Zonal Staff Training College, Vijayawada. No phone or email is given.",
    "link": "https://www.apprenticeshipindia.gov.in",
-   "deadline": "19 Dec 2026"
+   "deadline": "19 Dec 2026",
+   "expires": "2026-12-19"
   },
   {
    "id": "brandix-vizag",
@@ -57,7 +59,8 @@
     "9100203323"
    ],
    "email": "mail-slprb@ap.gov.in",
-   "deadline": "16 Dec 2026, 5:00 PM"
+   "deadline": "16 Dec 2026, 5:00 PM",
+   "expires": "2026-12-16"
   },
   {
    "id": "avasa-kitchen",
@@ -103,7 +106,8 @@
    "phone": "0891-2586406",
    "email": "admin2.dept.nstl@gov.in",
    "deadline": "13 to 18 Dec 2026 (sources differ)",
-   "notice": "Last date as reported: 13 to 18 Dec 2026, sources differ. Contact as reported by job sites. Confirm on the official DRDO notice and the NATS/NAPS portal before applying."
+   "notice": "Last date as reported: 13 to 18 Dec 2026, sources differ. Contact as reported by job sites. Confirm on the official DRDO notice and the NATS/NAPS portal before applying.",
+   "expires": "2026-12-18"
   },
   {
    "id": "lemontree-ap",
@@ -149,7 +153,8 @@
    "phone": "0891-2871538",
    "email": "hrd@hbchrcv.tmc.gov.in",
    "deadline": "Walk-in 8 Dec 2026, 9:30 to 10:30 AM",
-   "notice": "Contact is the hospital's general HRD contact. Please confirm details before attending."
+   "notice": "Contact is the hospital's general HRD contact. Please confirm details before attending.",
+   "expires": "2026-12-08"
   },
   {
    "id": "esic-kakinada",
@@ -164,7 +169,8 @@
    "description": "Walk-in interview for doctors on Tuesday 8 December 2026, 10:00 AM. Advertisement No. 05/2026.\nSenior Residents: ICU, Pediatrics, General Medicine, Ophthalmology, Gynaecology, Radiology.\nSpecialists: A&E, Orthopedics, Microbiology, Dental (Endodontist).\nVenue: ESIC Hospital, Kakinada. Check the official advertisement for eligibility, documents and reporting instructions.\nContact verified on the hospital's official website.",
    "phone": "0884-2944199",
    "email": "ms-kakinada.ap@esic.gov.in",
-   "deadline": "Walk-in 8 Dec 2026, 10:00 AM"
+   "deadline": "Walk-in 8 Dec 2026, 10:00 AM",
+   "expires": "2026-12-08"
   },
   {
    "id": "hbchrc-genetic",
@@ -180,7 +186,8 @@
    "phone": "0891-2871538",
    "email": "hrd@hbchrcv.tmc.gov.in",
    "deadline": "Walk-in 7 Dec 2026, 9:30 to 10:30 AM",
-   "notice": "Official HRD contact from the hospital website. Please confirm before travelling."
+   "notice": "Official HRD contact from the hospital website. Please confirm before travelling.",
+   "expires": "2026-12-07"
   }
  ]
 }

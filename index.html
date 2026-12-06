@@ -69,7 +69,7 @@ let J=[],S={whatsapp:''},F={fresher:false,type:new Set()};
 const days=d=>Math.max(0,Math.floor((Date.now()-new Date(d))/864e5)),ago=d=>{const n=days(d);return n==0?'Today':n==1?'1 day ago':n+' days ago'};
 async function init(){
  try{S=await (await fetch('settings.json',{cache:'no-store'})).json()}catch(e){}
- const r=await (await fetch('jobs.json',{cache:'no-store'})).json();J=r.jobs||[];
+ const r=await (await fetch('jobs.json',{cache:'no-store'})).json();const td=new Date().toISOString().slice(0,10);J=(r.jobs||[]).filter(j=>j.expires?j.expires>=td:days(j.posted)<=30);
  $('#tb').hidden=!J.some(j=>j.test);
  const opt=(el,arr)=>arr.forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
  opt($('#c'),[...new Set(J.map(j=>j.city))].sort());opt($('#k'),[...new Set(J.map(j=>j.category))].sort());
